@@ -1,0 +1,427 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--ink:#05080F;--deep:#080C18;--surface:#0D1220;--card:#111827;--card2:#161E2E;
+--cyan:#00D4FF;--cyan2:#00A8CC;--violet:#7B5EA7;--violet2:#9B7DC7;--emerald:#00C896;
+--white:#F0F4FF;--muted:rgba(240,244,255,0.45);--dim:rgba(240,244,255,0.18);
+--border:rgba(0,212,255,0.12);--border2:rgba(0,212,255,0.28);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--ink);color:var(--white);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;line-height:1.6}
+canvas#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:2}
+nav{position:sticky;top:0;z-index:50;background:rgba(5,8,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 clamp(1.5rem,5vw,5rem)}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.nav-logo-wrap{display:flex;align-items:center;gap:14px}
+.logo-svg{width:44px;height:44px;flex-shrink:0}
+.logo-text{font-size:1.25rem;font-weight:700;letter-spacing:3px;color:var(--white)}
+.logo-text span{color:var(--cyan)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;transition:color .3s;font-weight:500}
+.nav-links a:hover{color:var(--cyan)}
+.nav-cta{background:var(--cyan);color:var(--ink);padding:.55rem 1.4rem;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;border-radius:3px;transition:all .3s;font-family:'Space Grotesk',sans-serif}
+.nav-cta:hover{background:#33DDFF;transform:translateY(-1px)}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(5rem,12vh,10rem) clamp(1.5rem,5vw,5rem) clamp(3rem,8vh,6rem);position:relative}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--border2);color:var(--cyan);font-size:.65rem;letter-spacing:3.5px;text-transform:uppercase;padding:.5rem 1.2rem;border-radius:100px;margin-bottom:2.5rem;font-weight:500}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.3)}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,9vw,8.5rem);font-weight:700;line-height:1.02;color:var(--white);margin-bottom:.4rem;letter-spacing:-1px}
+.hero h1 .glow-word{color:var(--cyan);text-shadow:0 0 60px rgba(0,212,255,0.35)}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--muted);max-width:680px;margin:.5rem auto 3rem;font-weight:300;line-height:1.7}
+.hero-meta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(1.5rem,4vw,4rem);margin-bottom:3.5rem}
+.hm-item .lbl{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:.3rem}
+.hm-item .val{font-size:.9rem;font-weight:600;color:var(--white)}
+.divline{width:1px;height:32px;background:var(--border2);align-self:center}
+.hero-btns{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.btn-c{background:var(--cyan);color:var(--ink);padding:.9rem 2.4rem;border:none;font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all .3s}
+.btn-c:hover{background:#33DDFF;transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--white);padding:.9rem 2.4rem;border:1px solid rgba(240,244,255,0.25);font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all .3s}
+.btn-o:hover{border-color:var(--cyan);color:var(--cyan)}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--dim);font-size:.62rem;letter-spacing:2px;text-transform:uppercase}
+.scroll-arrow{width:24px;height:24px;border-right:1.5px solid var(--cyan);border-bottom:1.5px solid var(--cyan);transform:rotate(45deg);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(5px)}}
+section{padding:clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,5rem)}
+.inner{max-width:1400px;margin:0 auto}
+.sec-badge{display:inline-block;font-size:.6rem;letter-spacing:3.5px;text-transform:uppercase;color:var(--cyan);border:1px solid var(--border2);padding:.35rem .9rem;border-radius:100px;margin-bottom:1rem;font-weight:500}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:700;color:var(--white);margin-bottom:1rem;line-height:1.2}
+.sec-title em{font-style:italic;color:var(--cyan)}
+.sec-bar{width:50px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));margin-bottom:3rem;border-radius:2px}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.mission-body p{color:var(--muted);line-height:1.9;margin-bottom:1.2rem;font-size:.95rem}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat-c{background:var(--card);border:1px solid var(--border);padding:1.8rem 1.5rem;border-radius:12px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.stat-c:hover{border-color:var(--border2);transform:translateY(-3px)}
+.stat-c::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));opacity:.5}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:700;color:var(--cyan);line-height:1}
+.stat-lbl{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:.5rem}
+.sec-dark{background:var(--deep)}
+.sec-surface{background:var(--surface)}
+.branches-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.br-card{background:var(--card);border:1px solid var(--border);padding:2.5rem;border-radius:14px;position:relative;overflow:hidden;transition:all .4s}
+.br-card:hover{border-color:var(--border2);transform:translateY(-5px)}
+.br-num{font-family:'Playfair Display',serif;font-size:4.5rem;font-weight:700;color:rgba(0,212,255,.05);position:absolute;top:.5rem;right:1.2rem;line-height:1}
+.br-icon-wrap{width:52px;height:52px;border:1px solid var(--border2);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;font-size:1.4rem}
+.br-name{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:1rem}
+.br-desc{font-size:.84rem;color:var(--muted);line-height:1.8}
+.acts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.act-card{background:var(--card2);border-left:2px solid var(--cyan);padding:1.4rem 1.5rem;border-radius:0 10px 10px 0;transition:all .3s}
+.act-card:hover{background:rgba(0,212,255,.06);transform:translateX(5px)}
+.act-top{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem}
+.act-icon{font-size:1.2rem}
+.act-name{font-size:.95rem;font-weight:700;color:var(--white)}
+.act-badge{font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;background:rgba(0,212,255,.12);color:var(--cyan);padding:.2rem .55rem;border-radius:20px;font-weight:500}
+.act-desc{font-size:.81rem;color:var(--muted);line-height:1.75}
+.timeline{position:relative;padding-left:2rem}
+.tl-line{position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(0,212,255,.4) 10%,rgba(0,212,255,.4) 90%,transparent)}
+.tl-item{position:relative;padding-bottom:3.5rem;padding-left:2.5rem}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-6px;top:4px;width:13px;height:13px;border-radius:50%;border:2px solid var(--cyan);background:var(--ink)}
+.tl-dot.active{background:var(--cyan)}
+.tl-year-badge{display:inline-block;background:rgba(0,212,255,.1);border:1px solid var(--border2);color:var(--cyan);font-size:.8rem;font-weight:700;letter-spacing:2px;padding:.35rem .9rem;border-radius:6px;margin-bottom:.8rem}
+.tl-title{font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+.tl-desc{font-size:.83rem;color:var(--muted);line-height:1.8;max-width:700px}
+.tl-note{margin-top:.8rem;padding:.9rem 1.1rem;background:rgba(123,94,167,.1);border:1px solid rgba(123,94,167,.3);border-radius:8px;font-size:.79rem;color:#C4A6F0;font-style:italic;line-height:1.6;max-width:680px}
+.order-grid{display:grid;grid-template-columns:1fr;gap:0}
+.ord-item{display:flex;align-items:flex-start;gap:2rem;padding:1.6rem 0;border-bottom:1px solid var(--border)}
+.ord-item:last-child{border-bottom:none}
+.ord-item:hover{background:rgba(0,212,255,.03)}
+.ord-n{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:rgba(0,212,255,.12);min-width:4rem;line-height:1;flex-shrink:0}
+.ord-content .ord-title{font-size:.95rem;font-weight:700;color:var(--cyan);margin-bottom:.35rem}
+.ord-content .ord-sub{font-size:.82rem;color:var(--muted);line-height:1.75}
+
+/* FORMATION TABS */
+.form-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.ftab{padding:.55rem 1.4rem;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Space Grotesk',sans-serif;font-size:.68rem;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer;border-radius:100px;transition:all .3s;font-weight:500}
+.ftab.on,.ftab:hover{background:var(--cyan);color:var(--ink);border-color:var(--cyan)}
+.fpanel{display:none}
+.fpanel.on{display:block}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.2rem}
+.fc{background:var(--card);border:1px solid var(--border);padding:1.8rem;border-radius:12px;transition:all .3s}
+.fc:hover{border-color:var(--border2);transform:translateY(-3px)}
+.fp-badge{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;padding:.25rem .7rem;border-radius:100px;margin-bottom:1rem;display:inline-block;font-weight:600}
+.fe{background:rgba(0,200,150,.12);color:#00E8AA}
+.fs{background:rgba(0,120,255,.12);color:#60B0FF}
+.fx{background:rgba(180,100,220,.12);color:#D4A0FF}
+.fa{background:rgba(255,160,0,.12);color:#FFB830}
+.fc-title{font-size:.98rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+.fc-desc{font-size:.81rem;color:var(--muted);line-height:1.75;margin-bottom:1rem}
+.plats{display:flex;gap:.4rem;flex-wrap:wrap}
+.plat{font-size:.62rem;background:rgba(255,255,255,.05);color:var(--muted);padding:.2rem .55rem;border-radius:100px;letter-spacing:.5px}
+
+/* NOUVEAU — bloc cas d'usage */
+.auto-cases{margin-top:2.5rem}
+.auto-cases-title{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:1.2rem;font-weight:600}
+.cases-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
+.case-pill{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;display:flex;align-items:flex-start;gap:.8rem;transition:border-color .3s}
+.case-pill:hover{border-color:var(--border2)}
+.case-icon{font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+.case-body .case-t{font-size:.84rem;font-weight:700;color:var(--white);margin-bottom:.2rem}
+.case-body .case-s{font-size:.75rem;color:var(--muted);line-height:1.55}
+
+.livres-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
+.lv{background:var(--card2);padding:1.5rem;border-radius:12px;border-top:2px solid;transition:transform .3s}
+.lv:hover{transform:translateY(-4px)}
+.lv.c1{border-color:var(--cyan)}.lv.c2{border-color:var(--violet2)}.lv.c3{border-color:var(--emerald)}
+.lv-t{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.3rem;line-height:1.3}
+.lv-a{font-size:.72rem;color:var(--cyan);margin-bottom:.6rem}
+.lv-w{font-size:.78rem;color:var(--muted);line-height:1.65}
+.bios-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.8rem}
+.bio-c{background:var(--card);border:1px solid var(--border);padding:2rem;border-radius:14px;transition:all .3s}
+.bio-c:hover{border-color:var(--border2);transform:translateY(-4px)}
+.bio-head{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.2rem}
+.bio-av{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink);flex-shrink:0}
+.bio-name{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.15rem}
+.bio-orig{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--cyan)}
+.bio-co{font-size:.72rem;color:var(--muted);margin-top:.15rem;font-style:italic}
+.bio-txt{font-size:.81rem;color:var(--muted);line-height:1.8;margin-bottom:1rem}
+.bio-lecon{padding:.75rem 1rem;background:rgba(0,212,255,.05);border-left:2px solid var(--cyan);border-radius:0 6px 6px 0;font-size:.78rem;color:rgba(240,244,255,.6);font-style:italic;line-height:1.6}
+.fond-wrap{max-width:760px;margin:0 auto;text-align:center}
+.fond-av{width:96px;height:96px;border-radius:50%;border:2px solid var(--cyan);margin:0 auto 1.8rem;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--cyan);background:rgba(0,212,255,.05)}
+.fond-name{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--white);margin-bottom:.2rem}
+.fond-role{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:2rem}
+.fond-quote{font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;color:var(--muted);line-height:1.65;margin-bottom:2rem}
+.fond-note{background:var(--card);border:1px solid var(--border);padding:1.5rem;border-radius:12px;font-size:.83rem;color:var(--muted);line-height:1.85;text-align:left}
+.fond-note strong{color:var(--white);font-weight:600}
+footer{background:var(--deep);border-top:1px solid var(--border);padding:2.5rem clamp(1.5rem,5vw,5rem);text-align:center}
+.ft-inner{max-width:1400px;margin:0 auto}
+.ft-logo{font-size:1.6rem;font-weight:700;letter-spacing:4px;color:var(--cyan);margin-bottom:.3rem}
+.ft-tag{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:1.5rem}
+.ft-info{font-size:.78rem;color:var(--dim)}
+.ft-info span{color:var(--cyan)}
+@media(max-width:1024px){.branches-grid{grid-template-columns:1fr 1fr}.mission-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.branches-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}}
+@media(max-width:480px){.hero h1{font-size:3rem}.stats-grid{grid-template-columns:1fr}.divline{display:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow,.hero h1,.hero-sub,.hero-meta-row,.hero-btns{animation:fadeUp .9s ease both}
+.hero-eyebrow{animation-delay:.1s}.hero h1{animation-delay:.28s}.hero-sub{animation-delay:.44s}.hero-meta-row{animation-delay:.58s}.hero-btns{animation-delay:.72s}
+</style>
+
+<canvas id="bg"></canvas>
+<div class="wrap">
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="#05080F" stroke="rgba(0,212,255,0.25)" stroke-width="1"/>
+        <polygon points="22,8 36,32 8,32" fill="none" stroke="#00D4FF" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="22" cy="22" r="4" fill="#00D4FF" opacity="0.9"/>
+        <line x1="22" y1="18" x2="22" y2="8" stroke="#00D4FF" stroke-width="1.5" opacity="0.5"/>
+        <line x1="18.5" y1="28.5" x2="8" y2="32" stroke="#00D4FF" stroke-width="1.5" opacity="0.5"/>
+        <line x1="25.5" y1="28.5" x2="36" y2="32" stroke="#00D4FF" stroke-width="1.5" opacity="0.5"/>
+        <circle cx="22" cy="8" r="2" fill="#7B5EA7"/>
+        <circle cx="8" cy="32" r="2" fill="#7B5EA7"/>
+        <circle cx="36" cy="32" r="2" fill="#7B5EA7"/>
+      </svg>
+      <div class="logo-text">AI <span>HOUSE</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#branches">Branches</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#formations">Formation</a></li>
+      <li><a href="#biographies">Inspiration</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('roadmap').scrollIntoView({behavior:'smooth'})">Plan Directeur</button>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-eyebrow">Plan Directeur 2026–2030 — Côte d'Ivoire</div>
+  <h1>AI<br><span class="glow-word">HOUSE</span></h1>
+  <p class="hero-sub">La holding africaine de l'Intelligence Artificielle. Des solutions impossibles aux humains, rendues possibles par la technologie.</p>
+  <div class="hero-meta-row">
+    <div class="hm-item"><div class="lbl">Fondateur</div><div class="val">Komenan Joël Fabrice</div></div>
+    <div class="divline"></div>
+    <div class="hm-item"><div class="lbl">Siège</div><div class="val">Cocody Riviera Palmeraie</div></div>
+    <div class="divline"></div>
+    <div class="hm-item"><div class="lbl">Officialisation</div><div class="val">2029</div></div>
+    <div class="divline"></div>
+    <div class="hm-item"><div class="lbl">Portée</div><div class="val">Nationale & Internationale</div></div>
+  </div>
+  <div class="hero-btns">
+    <button class="btn-c" onclick="document.getElementById('roadmap').scrollIntoView({behavior:'smooth'})">Voir le Plan Directeur</button>
+    <button class="btn-o" onclick="document.getElementById('formations').scrollIntoView({behavior:'smooth'})">Parcours de Formation</button>
+  </div>
+  <div class="scroll-hint"><div class="scroll-arrow"></div></div>
+</section>
+
+<section id="mission" class="sec-dark">
+  <div class="inner">
+    <div class="mission-grid">
+      <div class="mission-body">
+        <span class="sec-badge">Notre Raison d'Être</span>
+        <h2 class="sec-title">Une <em>holding</em> au cœur de la transformation digitale africaine</h2>
+        <div class="sec-bar"></div>
+        <p>AI HOUSE est une holding ivoirienne dont l'activité principale consiste à concevoir, développer et déployer des solutions fondées sur l'Intelligence Artificielle et le Machine Learning. Nous croyons que l'Afrique a le potentiel de devenir un acteur central de la révolution IA mondiale.</p>
+        <p>D'un côté, nous créons des solutions de grande utilisation pour améliorer le quotidien des populations ivoiriennes et africaines. De l'autre, nous accompagnons entreprises et gouvernements dans l'automatisation des tâches répétitives, l'éradication de la fraude, la gouvernance intelligente et la résolution de problèmes complexes inhumains.</p>
+        <p>AI HOUSE, c'est l'ambition de rendre l'impossible, possible — en Côte d'Ivoire et à l'international.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-c"><div class="stat-num">3</div><div class="stat-lbl">Branches Stratégiques</div></div>
+        <div class="stat-c"><div class="stat-num">7</div><div class="stat-lbl">Activités Complémentaires</div></div>
+        <div class="stat-c"><div class="stat-num">2029</div><div class="stat-lbl">Officialisation Officielle</div></div>
+        <div class="stat-c"><div class="stat-num">∞</div><div class="stat-lbl">Solutions Possibles</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="branches" class="sec-surface">
+  <div class="inner">
+    <span class="sec-badge">Architecture Organisationnelle</span>
+    <h2 class="sec-title">Trois <em>branches</em>, une vision</h2>
+    <div class="sec-bar"></div>
+    <div class="branches-grid">
+      <div class="br-card"><div class="br-num">01</div><div class="br-icon-wrap">&#x1F4A1;</div><div class="br-name">Branche Innovation</div><p class="br-desc">Création de solutions IA ciblées pour améliorer la vie quotidienne des populations. Santé, éducation, agriculture, commerce, transport — si un problème existe et que l'IA peut le résoudre, nous le faisons.</p></div>
+      <div class="br-card"><div class="br-num">02</div><div class="br-icon-wrap">&#x1F3DB;</div><div class="br-name">Branche Solution</div><p class="br-desc">Accompagnement sur-mesure du gouvernement et des entreprises. Automatisation, éradication des fraudes, reconnaissance faciale institutionnelle, traitement de données sensibles et résolution de problèmes complexes de gouvernance.</p></div>
+      <div class="br-card"><div class="br-num">03</div><div class="br-icon-wrap">&#x1F393;</div><div class="br-name">Formation & Consultation</div><p class="br-desc">Formation des équipes de nos clients à l'utilisation effective des solutions déployées. Consultation stratégique pour entreprises et institutions cherchant à intégrer l'IA dans leurs opérations.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="activites" class="sec-dark">
+  <div class="inner">
+    <span class="sec-badge">Écosystème Holding</span>
+    <h2 class="sec-title">Activités <em>complémentaires</em></h2>
+    <div class="sec-bar"></div>
+    <div class="acts-grid">
+      <div class="act-card"><div class="act-top"><span class="act-icon">&#x1F3D7;</span><span class="act-name">Immobilier</span><span class="act-badge">Résidentiel & Commercial</span></div><p class="act-desc">Construction d'immeubles modernes intégrant technologie et innovation. Supermarché avec espace poisson et découverte d'espèces marines.</p></div>
+      <div class="act-card"><div class="act-top"><span class="act-icon">&#x1F33E;</span><span class="act-name">Agriculture</span><span class="act-badge">Multi-continents</span></div><p class="act-desc">Investissement dans des cultures de consommation de masse pour les marchés africain, européen et asiatique.</p></div>
+      <div class="act-card"><div class="act-top"><span class="act-icon">&#x1F41F;</span><span class="act-name">Poisson</span><span class="act-badge">Chaîne Froide</span></div><p class="act-desc">Chambres froides par commune, puis acquisition ou partenariat avec bateaux de pêche pour contrôler toute la chaîne de valeur.</p></div>
+      <div class="act-card"><div class="act-top"><span class="act-icon">&#x1F4DA;</span><span class="act-name">Formation IA</span><span class="act-badge">Professionnelle</span></div><p class="act-desc">Former plusieurs profils sur l'IA et ses dérivés : data science, machine learning, automatisation et solutions sectorielles.</p></div>
+      <div class="act-card"><div class="act-top"><span class="act-icon">&#x1F537;</span><span class="act-name">Nettoyage Hauteur</span><span class="act-badge">B2B Institutions</span></div><p class="act-desc">Nettoyage des baies vitrées en hauteur des grandes institutions privées, publiques et étatiques.</p></div>
+      <div class="act-card"><div class="act-top"><span class="act-icon">&#x1F6B2;</span><span class="act-name">Mobike</span><span class="act-badge">Transport Vert</span></div><p class="act-desc">Transport à vélo à moindre coût. Vélos stationnés stratégiquement dans chaque commune d'Abidjan.</p></div>
+      <div class="act-card"><div class="act-top"><span class="act-icon">&#x1F6E1;</span><span class="act-name">Big Security</span><span class="act-badge">Sécurité Rapprochée</span></div><p class="act-desc">Sécurité rapprochée qualifiée en deux profils complémentaires : agents imposants (dissuasion) et agents agiles (discrétion).</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap" class="sec-surface">
+  <div class="inner">
+    <span class="sec-badge">Plan Directeur Stratégique</span>
+    <h2 class="sec-title">La <em>feuille de route</em> 2026–2030</h2>
+    <div class="sec-bar"></div>
+    <div class="timeline">
+      <div class="tl-line"></div>
+      <div class="tl-item"><div class="tl-dot active"></div><div class="tl-year-badge">2026</div><div class="tl-title">Phase Fondatrice — La Maîtrise</div><p class="tl-desc">Formation intensive en IA, Machine Learning et automatisation avancée. Acquisition des compétences fondatrices permettant de concevoir des solutions réelles. Python, frameworks IA, data engineering, gestion de modèles. Construction du socle technique indispensable à la mission principale de AI HOUSE.</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year-badge">2027</div><div class="tl-title">Phase Laboratoire — Les Preuves de Concept</div><p class="tl-desc">Développement de solutions concrètes issues de cas réels identifiés sur le terrain. Chaque solution est testée rigoureusement et validée pour sa fiabilité avant toute proposition commerciale. Constitution du portfolio de solutions prêtes à l'emploi.</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year-badge">2028</div><div class="tl-title">Phase Marché — L'Impact PME</div><p class="tl-desc">Ciblage stratégique des PME ivoiriennes avec des solutions adaptées à leurs problèmes complexes. Objectif : générer des cas de succès documentés et médiatisés avec des entreprises de référence pour construire la réputation de AI HOUSE avant son officialisation.</p><div class="tl-note">Stratégie clé : Chaque PME cliente devient une vitrine publique. Le bouche-à-oreille institutionnel prépare l'expansion 2029.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year-badge">2029</div><div class="tl-title">Phase Officialisation — La Naissance Légale</div><p class="tl-desc">Constitution juridique formelle de la holding AI HOUSE. Enregistrement officiel, ouverture des structures légales. Lancement d'une campagne de communication nationale et internationale avec présentation du portefeuille de solutions et des références clients.</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year-badge">2030</div><div class="tl-title">Phase Expansion — Partenariats & Transmission Stratégique</div><p class="tl-desc">Expansion nationale et internationale. Construction de partenariats stratégiques avec gouvernements, institutions et groupes privés. Développement des activités secondaires selon l'ordre de priorité établi.</p><div class="tl-note">Transmission planifiée : Komenan Koffi Israël prend la direction opérationnelle de AI HOUSE. Première année universitaire, 19 ans — une succession préparée depuis la fondation. L'acte d'un bâtisseur, pas d'un gestionnaire.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ordre" class="sec-dark">
+  <div class="inner">
+    <span class="sec-badge">Priorisation des Projets Secondaires</span>
+    <h2 class="sec-title">Ordre d'<em>accomplissement</em></h2>
+    <div class="sec-bar"></div>
+    <div class="order-grid">
+      <div class="ord-item"><div class="ord-n">01</div><div class="ord-content"><div class="ord-title">Formation IA</div><div class="ord-sub">Fondation de l'activité principale et source immédiate de revenus et de réputation dans l'écosystème tech ivoirien.</div></div></div>
+      <div class="ord-item"><div class="ord-n">02</div><div class="ord-content"><div class="ord-title">Agriculture</div><div class="ord-sub">Revenus stables, diversification des risques de la holding et ouverture des marchés export vers l'Europe et l'Asie.</div></div></div>
+      <div class="ord-item"><div class="ord-n">03</div><div class="ord-content"><div class="ord-title">Poisson — Chambre Froide</div><div class="ord-sub">Déploiement progressif par commune. Infrastructure froide d'abord, puis montée vers la gestion complète depuis les ports.</div></div></div>
+      <div class="ord-item"><div class="ord-n">04</div><div class="ord-content"><div class="ord-title">Acquisition Foncière Stratégique</div><div class="ord-sub">Achat de terrains à fort potentiel de valorisation. Fondation physique de la holding pour les décennies à venir.</div></div></div>
+      <div class="ord-item"><div class="ord-n">05</div><div class="ord-content"><div class="ord-title">Big Security</div><div class="ord-sub">Lancement de la branche sécurité rapprochée avec deux équipes qualifiées complémentaires pour couvrir tous les besoins.</div></div></div>
+      <div class="ord-item"><div class="ord-n">06</div><div class="ord-content"><div class="ord-title">Mobike — Transport Vélo</div><div class="ord-sub">Réseau de vélos en libre-service dans les communes d'Abidjan. Mobilité urbaine abordable et écologique.</div></div></div>
+      <div class="ord-item"><div class="ord-n">07</div><div class="ord-content"><div class="ord-title">Nettoyage de Vitres en Hauteur</div><div class="ord-sub">Service spécialisé pour institutions. La croissance des immeubles modernes en Côte d'Ivoire garantit un marché en expansion.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATIONS -->
+<section id="formations" class="sec-surface">
+  <div class="inner">
+    <span class="sec-badge">Conseil en Formation Expert</span>
+    <h2 class="sec-title">Le parcours d'<em>expertise</em> recommandé</h2>
+    <div class="sec-bar"></div>
+    <div class="form-tabs">
+      <button class="ftab on" onclick="showF('ia',this)">IA & Machine Learning</button>
+      <button class="ftab" onclick="showF('auto',this)">Automatisation Avancée</button>
+      <button class="ftab" onclick="showF('mgmt',this)">Management de Projet</button>
+      <button class="ftab" onclick="showF('livres',this)">Livres Leadership</button>
+    </div>
+
+    <div id="fp-ia" class="fpanel on">
+      <div class="form-grid">
+        <div class="fc"><span class="fp-badge fe">Essentiel</span><div class="fc-title">Python pour la Data Science & l'IA</div><p class="fc-desc">Le prérequis absolu. NumPy, Pandas, Matplotlib. Sans Python, aucune solution IA ne peut être construite ni vendue.</p><div class="plats"><span class="plat">Coursera</span><span class="plat">DataCamp</span><span class="plat">YouTube</span></div></div>
+        <div class="fc"><span class="fp-badge fe">Essentiel — Référence Mondiale</span><div class="fc-title">Machine Learning — Andrew Ng (Stanford)</div><p class="fc-desc">LA bible du ML. Compréhension mathématique et pratique indispensable pour être crédible devant PME et gouvernements.</p><div class="plats"><span class="plat">Coursera</span><span class="plat">Gratuit en audit</span></div></div>
+        <div class="fc"><span class="fp-badge fs">Stratégique</span><div class="fc-title">Deep Learning Specialization — Andrew Ng</div><p class="fc-desc">5 cours couvrant CNN, RNN, NLP. Permet de construire reconnaissance faciale, analyse d'image et traitement de texte gouvernemental.</p><div class="plats"><span class="plat">Coursera</span><span class="plat">deeplearning.ai</span></div></div>
+        <div class="fc"><span class="fp-badge fs">Stratégique</span><div class="fc-title">Computer Vision & Reconnaissance Faciale</div><p class="fc-desc">OpenCV, YOLO, modèles de reconnaissance faciale. Directement applicable à la surveillance institutionnelle et sécurité d'accès gouvernementale.</p><div class="plats"><span class="plat">Udemy</span><span class="plat">OpenCV.org</span><span class="plat">Kaggle</span></div></div>
+        <div class="fc"><span class="fp-badge fx">Expert</span><div class="fc-title">NLP & Large Language Models</div><p class="fc-desc">Fine-tuning de modèles, assistants conversationnels en langues locales. Avantage concurrentiel majeur sur le marché africain.</p><div class="plats"><span class="plat">Hugging Face</span><span class="plat">Fast.ai</span></div></div>
+        <div class="fc"><span class="fp-badge fx">Expert</span><div class="fc-title">MLOps — Déploiement en Production</div><p class="fc-desc">MLflow, Docker, FastAPI, AWS/GCP. Ce qui fait la différence entre un expérimentateur et un fournisseur institutionnel fiable.</p><div class="plats"><span class="plat">Coursera MLOps</span><span class="plat">DataTalks.Club</span></div></div>
+        <div class="fc"><span class="fp-badge fx">Expert</span><div class="fc-title">Détection de Fraude par IA</div><p class="fc-desc">Modèles d'anomalies, scoring de risque. Argument numéro un pour convaincre les ministères des finances et banques centrales.</p><div class="plats"><span class="plat">Kaggle</span><span class="plat">Udemy</span></div></div>
+      </div>
+    </div>
+
+    <!-- NOUVEAU PANEL AUTOMATISATION -->
+    <div id="fp-auto" class="fpanel">
+      <div class="form-grid">
+        <div class="fc"><span class="fp-badge fe">Essentiel — Point d'entrée</span><div class="fc-title">RPA Fondamentaux — UiPath Academy</div><p class="fc-desc">La plateforme RPA numéro mondiale. Automatiser des processus métier sans coder : saisie de formulaires, extraction de données, traitement de fichiers, envoi d'emails. Certification gratuite reconnue internationalement. Premier outil à vendre aux PME ivoiriennes dès 2028.</p><div class="plats"><span class="plat">UiPath Academy (gratuit)</span><span class="plat">Certification officielle</span></div></div>
+        <div class="fc"><span class="fp-badge fe">Essentiel</span><div class="fc-title">Power Automate + Microsoft 365</div><p class="fc-desc">Automatisation des flux de travail dans les environnements bureautiques (Word, Excel, Outlook, Teams). Idéal pour les administrations et PME africaines sous Microsoft. Connexion à plus de 900 applications via connecteurs. Déployable en quelques heures chez un client.</p><div class="plats"><span class="plat">Microsoft Learn (gratuit)</span><span class="plat">Coursera</span></div></div>
+        <div class="fc"><span class="fp-badge fs">Stratégique</span><div class="fc-title">n8n & Make (ex-Integromat) — Automatisation No-Code</div><p class="fc-desc">Orchestration de workflows complexes entre des centaines d'applications (CRM, ERP, bases de données, APIs gouvernementales). n8n est open-source et peut être hébergé en Côte d'Ivoire — atout souveraineté numérique à valoriser face aux institutions publiques.</p><div class="plats"><span class="plat">n8n.io (gratuit)</span><span class="plat">Make.com</span><span class="plat">YouTube</span></div></div>
+        <div class="fc"><span class="fp-badge fs">Stratégique</span><div class="fc-title">Zapier + API Integration — Chaînes de traitements</div><p class="fc-desc">Construire des chaînes d'automatisation entre systèmes hétérogènes : connecter une base de données gouvernementale à un système de traitement IA, puis à un tableau de bord de reporting automatique. Compétence très rare et très payante en Afrique.</p><div class="plats"><span class="plat">Zapier University</span><span class="plat">REST API (Postman)</span></div></div>
+        <div class="fc"><span class="fp-badge fs">Stratégique</span><div class="fc-title">Python Scripting Avancé — Automatisation de tâches OS</div><p class="fc-desc">Automatisation de tâches système avec Python : traitement en masse de fichiers PDF/Excel/Word, scraping de données officielles, rapports automatiques, surveillance de systèmes. Selenium pour automatiser les navigateurs. Scripts planifiés (cron jobs). La colonne vertébrale de toute solution IA terrain.</p><div class="plats"><span class="plat">Automate the Boring Stuff (gratuit)</span><span class="plat">Udemy</span></div></div>
+        <div class="fc"><span class="fp-badge fx">Expert</span><div class="fc-title">Agents IA Autonomes — LangChain & CrewAI</div><p class="fc-desc">Créer des agents IA qui planifient, décident et exécutent des tâches complexes de façon autonome : un agent qui lit un rapport gouvernemental, identifie les anomalies, génère une synthèse et l'envoie aux décideurs — sans intervention humaine. La frontière la plus avancée de l'automatisation IA.</p><div class="plats"><span class="plat">LangChain Docs</span><span class="plat">CrewAI</span><span class="plat">DeepLearning.ai</span></div></div>
+        <div class="fc"><span class="fp-badge fx">Expert</span><div class="fc-title">Automatisation de la Gestion Documentaire (IDP)</div><p class="fc-desc">Intelligent Document Processing : extraire automatiquement les données de documents scannés, formulaires administratifs, factures, contrats. Combinaison d'OCR avancé + IA + règles métier. Application directe dans les ministères pour traiter des milliers de dossiers quotidiennement.</p><div class="plats"><span class="plat">AWS Textract</span><span class="plat">Azure Form Recognizer</span><span class="plat">Tesseract OCR</span></div></div>
+        <div class="fc"><span class="fp-badge fa">Cas terrain</span><div class="fc-title">Automatisation des Reportings & Tableaux de Bord</div><p class="fc-desc">Power BI + Python + SQL pour construire des tableaux de bord gouvernementaux et d'entreprise qui se mettent à jour automatiquement. Remplacer les 20 heures de consolidation manuelle mensuelle par un pipeline automatique. Argument commercial irrésistible pour toute direction générale.</p><div class="plats"><span class="plat">Power BI (Microsoft Learn)</span><span class="plat">Metabase (open-source)</span></div></div>
+      </div>
+
+      <div class="auto-cases">
+        <div class="auto-cases-title">Cas d'usage concrets — ce que vous pourrez vendre aux PME & gouvernements</div>
+        <div class="cases-grid">
+          <div class="case-pill"><span class="case-icon">&#x1F4CB;</span><div class="case-body"><div class="case-t">Traitement automatique de dossiers</div><div class="case-s">Ministères, mairies, douanes — 0 saisie manuelle</div></div></div>
+          <div class="case-pill"><span class="case-icon">&#x1F4E7;</span><div class="case-body"><div class="case-t">Réponses automatiques aux courriers</div><div class="case-s">Classification + réponse IA en moins d'1 minute</div></div></div>
+          <div class="case-pill"><span class="case-icon">&#x1F4B0;</span><div class="case-body"><div class="case-t">Rapprochement comptable automatique</div><div class="case-s">Détection d'écarts en temps réel, zéro erreur humaine</div></div></div>
+          <div class="case-pill"><span class="case-icon">&#x1F4F1;</span><div class="case-body"><div class="case-t">Chatbot de service citoyen 24h/24</div><div class="case-s">Réponse aux demandes administratives sans agent humain</div></div></div>
+          <div class="case-pill"><span class="case-icon">&#x1F4CA;</span><div class="case-body"><div class="case-t">Reporting exécutif automatisé</div><div class="case-s">Dashboard DG mis à jour toutes les heures automatiquement</div></div></div>
+          <div class="case-pill"><span class="case-icon">&#x1F50D;</span><div class="case-body"><div class="case-t">Veille réglementaire automatique</div><div class="case-s">Surveillance des JO, appels d'offres et décrets en temps réel</div></div></div>
+          <div class="case-pill"><span class="case-icon">&#x1F9FE;</span><div class="case-body"><div class="case-t">Vérification automatique de documents</div><div class="case-s">Authenticité des CNI, diplômes, actes notariés par IA</div></div></div>
+          <div class="case-pill"><span class="case-icon">&#x1F4E6;</span><div class="case-body"><div class="case-t">Gestion de stock prédictive</div><div class="case-s">Commandes automatiques avant rupture, IA prédictive</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="fp-mgmt" class="fpanel">
+      <div class="form-grid">
+        <div class="fc"><span class="fp-badge fe">Essentiel</span><div class="fc-title">PMP — Project Management Professional</div><p class="fc-desc">Certification internationale de référence. Crédibilise votre profil auprès des grandes institutions et partenaires internationaux.</p><div class="plats"><span class="plat">PMI.org</span><span class="plat">Simplilearn</span><span class="plat">Udemy</span></div></div>
+        <div class="fc"><span class="fp-badge fs">Stratégique</span><div class="fc-title">Gestion Agile — Scrum Master</div><p class="fc-desc">Scrum et Kanban pour piloter les équipes tech. La méthode standard de développement de solutions IA à l'échelle.</p><div class="plats"><span class="plat">Scrum.org</span><span class="plat">Coursera</span></div></div>
+        <div class="fc"><span class="fp-badge fs">Stratégique</span><div class="fc-title">Gestion Financière d'une Holding</div><p class="fc-desc">Comptabilité de groupe, consolidation, fiscalité des holdings en Afrique de l'Ouest. Indispensable pour piloter 7 branches avec rigueur.</p><div class="plats"><span class="plat">CESAG Dakar</span><span class="plat">HEC Paris Online</span></div></div>
+        <div class="fc"><span class="fp-badge fx">Expert</span><div class="fc-title">Négociation & Vente B2G</div><p class="fc-desc">Marchés publics, appels d'offres, culture institutionnelle africaine. Votre premier contrat gouvernemental change tout.</p><div class="plats"><span class="plat">CFIG Abidjan</span><span class="plat">LinkedIn Learning</span></div></div>
+      </div>
+    </div>
+
+    <div id="fp-livres" class="fpanel">
+      <div class="livres-grid">
+        <div class="lv c1"><div class="lv-t">Les 21 lois irréfutables du leadership</div><div class="lv-a">John C. Maxwell</div><p class="lv-w">Le manuel de référence pour diriger de grandes équipes. Lecture obligatoire avant d'embaucher le premier employé.</p></div>
+        <div class="lv c2"><div class="lv-t">De zéro à un</div><div class="lv-a">Peter Thiel</div><p class="lv-w">Comment créer quelque chose radicalement unique plutôt qu'une copie améliorée. Vision futuriste et pratique.</p></div>
+        <div class="lv c3"><div class="lv-t">Le Manager Minute</div><div class="lv-a">Ken Blanchard</div><p class="lv-w">Diriger des collaborateurs variés efficacement et avec clarté. Idéal pour gérer plusieurs branches très différentes.</p></div>
+        <div class="lv c1"><div class="lv-t">L'Art de la Guerre</div><div class="lv-a">Sun Tzu</div><p class="lv-w">Stratégie, anticipation, positionnement. Intemporel pour conquérir plusieurs secteurs simultanément.</p></div>
+        <div class="lv c2"><div class="lv-t">Influence & Manipulation</div><div class="lv-a">Robert Cialdini</div><p class="lv-w">Les 6 principes de persuasion. Indispensable pour convaincre les décideurs gouvernementaux sceptiques.</p></div>
+        <div class="lv c3"><div class="lv-t">Penser et Devenir Riche</div><div class="lv-a">Napoleon Hill</div><p class="lv-w">La psychologie du succès. Le chapitre sur la planification est directement applicable à votre roadmap 2026–2030.</p></div>
+        <div class="lv c1"><div class="lv-t">Rich Dad Poor Dad</div><div class="lv-a">Robert Kiyosaki</div><p class="lv-w">Changer de mindset sur les actifs et la richesse. La holding multi-secteurs est le meilleur véhicule de richesse durable.</p></div>
+        <div class="lv c2"><div class="lv-t">Le Pouvoir du Moment Présent</div><div class="lv-a">Eckhart Tolle</div><p class="lv-w">Maîtrise mentale sous pression. La clarté mentale est votre avantage compétitif face aux obstacles.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="biographies" class="sec-dark">
+  <div class="inner">
+    <span class="sec-badge">Sources d'Inspiration</span>
+    <h2 class="sec-title">Ceux qui ont <em>osé</em> bâtir</h2>
+    <div class="sec-bar"></div>
+    <div class="bios-grid">
+      <div class="bio-c"><div class="bio-head"><div class="bio-av">TE</div><div><div class="bio-name">Tony Elumelu</div><div class="bio-orig">Nigeria</div><div class="bio-co">Heirs Holdings — United Bank for Africa</div></div></div><p class="bio-txt">De comptable dans une petite banque à fondateur de l'une des holdings les plus puissantes d'Afrique. Il a transformé UBA en banque panafricaine présente dans 20 pays, puis créé Heirs Holdings couvrant énergie, santé, technologies et immobilier.</p><div class="bio-lecon">La diversification en holding est une force. Chaque branche nourrit les autres. Maîtrisez une chose, puis étendez.</div></div>
+      <div class="bio-c"><div class="bio-head"><div class="bio-av">SM</div><div><div class="bio-name">Strive Masiyiwa</div><div class="bio-orig">Zimbabwe</div><div class="bio-co">Econet Group — Cassava Technologies</div></div></div><p class="bio-txt">Face à un gouvernement qui refusait de lui accorder une licence télécom pendant 5 ans, Masiyiwa a tenu. Econet est aujourd'hui présent dans 21 pays africains. Via Cassava Technologies, il est au cœur de la transformation digitale africaine.</p><div class="bio-lecon">Le gouvernement peut être un obstacle ou votre plus grand client. Préparez votre argumentaire. La ténacité est la qualité numéro un.</div></div>
+      <div class="bio-c"><div class="bio-head"><div class="bio-av">MI</div><div><div class="bio-name">Mo Ibrahim</div><div class="bio-orig">Soudan — Royaume-Uni</div><div class="bio-co">MSI — Celtel International</div></div></div><p class="bio-txt">Ingénieur en télécoms, Mo Ibrahim a apporté le téléphone mobile à des millions d'Africains dans des pays jugés non-rentables par les Occidentaux. Il a vendu Celtel pour 3,4 milliards de dollars.</p><div class="bio-lecon">Les pays difficiles sont les marchés les plus rentables pour qui ose y aller avec de vraies solutions. La Côte d'Ivoire est votre Celtel.</div></div>
+      <div class="bio-c"><div class="bio-head"><div class="bio-av">EM</div><div><div class="bio-name">Elon Musk</div><div class="bio-orig">Afrique du Sud — États-Unis</div><div class="bio-co">Tesla — SpaceX — xAI</div></div></div><p class="bio-txt">Né en Afrique du Sud, Musk a bâti un empire multi-sectoriel en s'attaquant aux plus grands problèmes de l'humanité. PayPal, Tesla, SpaceX, Neuralink, xAI — chaque entreprise résout quelque chose jugé impossible.</p><div class="bio-lecon">Votre roadmap 2026–2030 est réaliste et ambitieuse. Pensez en décennies. La vision longue vous protège des découragements court-terme.</div></div>
+      <div class="bio-c"><div class="bio-head"><div class="bio-av">JB</div><div><div class="bio-name">Jeff Bezos</div><div class="bio-orig">États-Unis</div><div class="bio-co">Amazon — AWS — Blue Origin</div></div></div><p class="bio-txt">Amazon a commencé par vendre des livres. Aujourd'hui AWS représente la majorité des profits du groupe. Bezos a compris que l'infrastructure est plus profitable que le produit — c'est le modèle de AI HOUSE pour l'Afrique.</p><div class="bio-lecon">Devenez l'infrastructure. Ne vendez pas des solutions isolées — créez la plateforme sur laquelle tous les acteurs économiques ivoiriens se branchent.</div></div>
+      <div class="bio-c"><div class="bio-head"><div class="bio-av">KJ</div><div><div class="bio-name">Komenan Joël Fabrice</div><div class="bio-orig">Côte d'Ivoire</div><div class="bio-co">AI HOUSE — Fondateur & Visionnaire</div></div></div><p class="bio-txt">La prochaine biographie qui inspirera une génération d'entrepreneurs africains s'écrit à Cocody Riviera Palmeraie, à partir de 2026. Un homme, une vision, un plan sur 5 ans. Et une transmission préparée vers Komenan Koffi Israël pour 2030.</p><div class="bio-lecon">L'histoire ne commence pas par une entreprise enregistrée. Elle commence par une décision prise un mardi 5 mai 2026.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="fondateur" class="sec-surface">
+  <div class="inner">
+    <div class="fond-wrap">
+      <div class="fond-av">KJ</div>
+      <div class="fond-name">Komenan Joël Fabrice</div>
+      <div class="fond-role">Fondateur & Visionnaire — AI HOUSE Holding</div>
+      <p class="fond-quote">"L'IA n'est pas l'avenir — elle est le présent que l'Afrique doit saisir maintenant, avant que les autres ne le fassent à sa place."</p>
+      <div class="fond-note"><strong>Note sur la succession stratégique 2030 :</strong><br><br>En 2030, la direction opérationnelle de AI HOUSE sera confiée à <strong>Komenan Koffi Israël</strong>, en première année universitaire à 19 ans. Cette décision, planifiée dès la fondation, est l'un des actes de leadership les plus puissants que peut poser un entrepreneur : préparer sa succession avant même d'avoir officiellement lancé sa structure. C'est la marque d'un bâtisseur d'empire, pas d'un simple gestionnaire d'entreprise.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-inner">
+    <div class="ft-logo">AI HOUSE</div>
+    <p class="ft-tag">Holding — Intelligence Artificielle & Innovation — Côte d'Ivoire</p>
+    <p class="ft-info">Cocody Riviera Palmeraie, Abidjan &nbsp;|&nbsp; Porteur : <span>Komenan Joël Fabrice</span> &nbsp;|&nbsp; <span>2026 — 2030</span></p>
+  </div>
+</footer>
+</div>
+
+<script>
+const canvas=document.getElementById('bg'),ctx=canvas.getContext('2d');
+let W,H,nodes=[],frame=0;
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+for(let i=0;i<80;i++)nodes.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.5+.5});
+function draw(){
+  ctx.clearRect(0,0,W,H);ctx.fillStyle='#05080F';ctx.fillRect(0,0,W,H);
+  const grd=ctx.createRadialGradient(W/2,H*.4,0,W/2,H*.4,Math.min(W,H)*.7);
+  grd.addColorStop(0,'rgba(0,212,255,0.04)');grd.addColorStop(.5,'rgba(123,94,167,0.025)');grd.addColorStop(1,'transparent');
+  ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
+  nodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle='rgba(0,212,255,0.55)';ctx.fill()});
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<140){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.strokeStyle=`rgba(0,212,255,${(1-d/140)*.18})`;ctx.lineWidth=.5;ctx.stroke()}}
+  requestAnimationFrame(draw);
+}
+draw();
+function showF(id,btn){document.querySelectorAll('.fpanel').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('on'));document.getElementById('fp-'+id).classList.add('on');btn.classList.add('on')}
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}})},{threshold:.08});
+document.querySelectorAll('.br-card,.act-card,.tl-item,.ord-item,.fc,.lv,.bio-c,.stat-c,.case-pill').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(22px)';el.style.transition='opacity .65s ease, transform .65s ease';io.observe(el)});
+</script>
